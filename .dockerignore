@@ -1,0 +1,7 @@
+__pycache__
+out
+logs
+config.json
+configs
+.vscode
+/*temp*/

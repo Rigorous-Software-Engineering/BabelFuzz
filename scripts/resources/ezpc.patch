@@ -1,0 +1,121 @@
+diff --git a/EzPC/EzPC/compile_aby.sh b/EzPC/EzPC/compile_aby.sh
+index 539e815..29d61ad 100755
+--- a/EzPC/EzPC/compile_aby.sh
++++ b/EzPC/EzPC/compile_aby.sh
+@@ -7,7 +7,7 @@ if [ -z ${ABY_CPP_FILE} ]; then
+   exit;
+ fi
+ 
+-BINARY_NAME=$(basename $ABY_CPP_FILE .cpp)
++BINARY_NAME="$(dirname $ABY_CPP_FILE)/$(basename $ABY_CPP_FILE .cpp)"
+ 
+ g++ -w ${EZPC_SRC_PATH}/ABY_example/millionaire_prob_test.cpp ${ABY_CPP_FILE} \
+         -I ${EZPC_SRC_PATH}/ABY_example/common \
+@@ -22,5 +22,5 @@ if [ $? -ne 0 ]; then
+   echo "Compilation failed"
+   exit
+ else
+-  echo "Output binary: $(dirname $BINARY_NAME)/$BINARY_NAME"  
++  echo "Output binary: $BINARY_NAME"
+ fi
+diff --git a/EzPC/EzPC/ezpc.sh b/EzPC/EzPC/ezpc.sh
+index 42e1a58..778c088 100755
+--- a/EzPC/EzPC/ezpc.sh
++++ b/EzPC/EzPC/ezpc.sh
+@@ -107,7 +107,7 @@ if [ -z ${HELP} ]; then
+ 	# Now that bitlen and fileName are known, run C++ preprocessor.
+ 	### 	First find the library name to #include.
+ 	currentDirPath=$(pwd)
+-	LIBRARYNAME="${currentDirPath}/Library/Library${BITLEN}.ezpc"
++	LIBRARYNAME="/home/compilers/EzPC/EzPC/EzPC/Library/Library${BITLEN}.ezpc"
+ 	###		Next find the filename, extension and thus the new file names
+ 	fullFilePath=$(dirname "$FILENAME")
+ 	baseFileName=$(basename -- "$FILENAME")
+@@ -144,7 +144,7 @@ if [ -z ${HELP} ]; then
+ 	fi
+ 	command="./ezpc "${allArgs}" --o_prefix "${OPREFIX}" "${newFileName2}""
+ 	echo "./ezpc $allArgs --o_prefix "${OPREFIX}" "${newFileName2}""
+-	./ezpc $allArgs --o_prefix "${OPREFIX}" "${newFileName2}"
++	/home/compilers/EzPC/EzPC/EzPC/ezpc $allArgs --o_prefix "${OPREFIX}" "${newFileName2}"
+ 	rc=$?; if [[ $rc != 0 ]]; then exit $rc; fi
+ 	#rm "${newFileName1}" "${newFileName2}"
+ else
+diff --git a/setup_env_and_build.sh b/setup_env_and_build.sh
+index 9c9f804..0d5a386 100755
+--- a/setup_env_and_build.sh
++++ b/setup_env_and_build.sh
+@@ -116,12 +116,8 @@ sudo apt install -y python3.7-venv
+ python3.7 -m venv mpc_venv
+ source mpc_venv/bin/activate
+ pip install -U pip
+-pip install tensorflow==1.15.0 keras==2.3.0 scipy==1.1.0 matplotlib scikit-learn==0.24.2 torchvision
+-pip install onnx onnx-simplifier onnxruntime black
+-pip install torchvision==0.13.1 idx2numpy==1.2.3
+-pip install pytest pytest-cov 
+-python3 -m pip install onnx_graphsurgeon --index-url https://pypi.ngc.nvidia.com
+-
++pip install scipy==1.1.0 matplotlib scikit-learn==0.24.2
++pip install pytest pytest-cov numpy pandas ipython
+ 
+ build_boost () {
+   sudo apt-get -y install python3.7-dev autotools-dev libicu-dev libbz2-dev
+@@ -173,31 +169,31 @@ if [ $? -ne 0 ]; then
+   exit
+ fi
+ 
+-#Build EMP
+-wget https://raw.githubusercontent.com/emp-toolkit/emp-readme/master/scripts/install.py
+-python install.py --deps --tool --ot --sh2pc
+-rm -rf install.py
+-
+-#Build Porthos 
+-cd $ROOT/Porthos
+-./setup-eigen.sh
+-mkdir -p src/build
+-cd src/build
+-cmake ../
+-make -j
+-#Build SCI
+-cd $ROOT/SCI
+-mkdir -p build
+-cd build
+-
+-if [[ "$NO_REVEAL_OUTPUT" == "NO_REVEAL_OUTPUT" ]]; then
+-	cmake -DCMAKE_INSTALL_PREFIX=./install ../ -DNO_REVEAL_OUTPUT=ON
+-else
+-  cmake -DCMAKE_INSTALL_PREFIX=./install ../
+-fi
+-
+-cmake --build . --target install --parallel
+-
+-#Install pre-commit hook for formatting
+-cd $ROOT
+-cp Athos/HelperScripts/pre_commit_format_python.sh .git/hooks/pre-commit
++# #Build EMP
++# wget https://raw.githubusercontent.com/emp-toolkit/emp-readme/master/scripts/install.py
++# python install.py --deps --tool --ot --sh2pc
++# rm -rf install.py
++
++# #Build Porthos 
++# cd $ROOT/Porthos
++# ./setup-eigen.sh
++# mkdir -p src/build
++# cd src/build
++# cmake ../
++# make -j
++# #Build SCI
++# cd $ROOT/SCI
++# mkdir -p build
++# cd build
++
++# if [[ "$NO_REVEAL_OUTPUT" == "NO_REVEAL_OUTPUT" ]]; then
++# 	cmake -DCMAKE_INSTALL_PREFIX=./install ../ -DNO_REVEAL_OUTPUT=ON
++# else
++#   cmake -DCMAKE_INSTALL_PREFIX=./install ../
++# fi
++
++# cmake --build . --target install --parallel
++
++# #Install pre-commit hook for formatting
++# cd $ROOT
++# cp Athos/HelperScripts/pre_commit_format_python.sh .git/hooks/pre-commit

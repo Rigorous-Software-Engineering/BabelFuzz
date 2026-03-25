@@ -1,0 +1,63 @@
+{
+    "experiment_type": "time-to-bug",
+    "experiment_id": "ttb_dt_emulate-split",
+    "compiler_profile": "mpspdz",
+    "commit_pre_fix": "c56ff589cb14e0b14a91ac4cb14f8ed4b835afa6",
+    "commit_post_fix": "e7554ccbfd9160c49f69feeb18295e0366703ee4",
+    "experiment_duration": 604800,
+    "experiment_repeats": 10,
+    "collect_stats": true,
+    "config_overrides": {
+        "TESTING_MODE": "dt",
+        "SUPPORTED_DSL": {"type": "choose", "values": ["mpspdz-field", "mpspdz-field-fixed", "mpspdz-ring", "mpspdz-binary", "mpspdz-emulate"]},
+        "COMPILER_OPTIONS": {
+            "mpspdz-field": {
+            "required": [["-b 10", "-b 100", "-b 500", "-b 1000"], ["-c 'log'", "-c 'plain'", "-c 'inv'"]],
+            "optional": [["-X", "-Y"], ["-O"], ["-l"], ["-D"], ["-m 5", "-m 10", "-m 50"], ["--invperm"], ["-n"]],
+            "forbidden": [["-c 'plain'", "-X"], ["-c 'inv'", "-X"]]
+            },
+            "mpspdz-field-fixed": {
+            "required": [["-b 10", "-b 100", "-b 500", "-b 1000"], ["-c 'log'", "-c 'plain'", "-c 'inv'"]],
+            "optional": [["-X", "-Y"], ["-O"], ["-l"], ["-D"], ["-m 5", "-m 10", "-m 50"], ["--invperm"], ["-n"]],
+            "forbidden": [["-c 'plain'", "-X"], ["-c 'inv'", "-X"]]
+            },
+            "mpspdz-binary": {
+            "required": [["-B 64"], ["-b 10", "-b 100", "-b 500", "-b 1000"]],
+            "optional": [["-X", "-Y"], ["-O"], ["-l"], ["-D"], ["-m 5", "-m 10", "-m 50"], ["--invperm"], ["-n"]],
+            "forbidden": []
+            },
+            "mpspdz-emulate": {
+            "required": [["-R 64"]],
+            "optional": [["-X", "-Z 2"], ["-O"], ["-l"], ["-D"]],
+            "forbidden": []
+            },
+            "mpspdz-ring": {
+            "required": [["-R 64"], ["-b 10", "-b 100", "-b 500", "-b 1000"]],
+            "optional": [["-X", "-Y", "-Z 2"], ["-O"], ["-l"], ["-D"], ["-m 5", "-m 10", "-m 50"], ["-n"]],
+            "forbidden": [["-C", "-b 10"], ["-C", "-b 100"], ["-C", "-b 500"], ["-C", "-b 1000"]]
+            },
+            "emp": {
+            "required": [],
+            "optional": [],
+            "forbidden": []
+            },
+            "silph": {
+            "required": [
+                ["--cost-model \"empirical\"", "--cost-model \"empirical_wan\""],
+                ["--selection-scheme \"css\"", "--selection-scheme \"per_func_ilp\"", "--selection-scheme \"smart_glp\"", "--selection-scheme \"opa_ay\"", "--selection-scheme \"opa_ab\"", "--selection-scheme \"opa_by\"", "--selection-scheme \"smart_lp\"", "--selection-scheme \"smart_g_y\"", "--selection-scheme \"smart_g_b\"", "--selection-scheme \"smart_g_a+y\"", "--selection-scheme \"smart_g_a+b\"", "--selection-scheme \"glp\"", "--selection-scheme \"lp\"", "--selection-scheme \"b\"", "--selection-scheme \"y\"", "--selection-scheme \"a+b\"", "--selection-scheme \"a+y\"", "--selection-scheme \"greedy\""],
+                ["--part-size 1000", "--part-size 4000", "--part-size 8000"],
+                ["--mut-level 1", "--mut-level 2", "--mut-level 3", "--mut-level 4"],
+                ["--mut-step-size 1"],
+                ["--graph-type 0", "--graph-type 1"]],
+            "optional": [],
+            "forbidden": []
+            },
+            "ezpc": {
+            "required": [],
+            "optional": [],
+            "forbidden": []
+            }
+        },
+        "KEEP_LOGS": true
+    }
+}

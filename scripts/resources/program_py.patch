@@ -1,0 +1,59 @@
+diff --git a/Compiler/program.py b/Compiler/program.py
+index 9860053f..f4fe0bd9 100644
+--- a/Compiler/program.py
++++ b/Compiler/program.py
+@@ -207,16 +207,14 @@ class Program(object):
+         return self.n_threads
+ 
+     def init_names(self, args):
+-        # ignore path to file - source must be in Programs/Source
+-        if "Programs" in os.listdir(os.getcwd()):
+-            # compile prog in ./Programs/Source directory
+-            self.programs_dir = "Programs"
+-        else:
+-            # assume source is in main SPDZ directory
+-            self.programs_dir = sys.path[0] + "/Programs"
++        self.programs_dir = "Programs"
+         if self.verbose:
+             print("Compiling program in", self.programs_dir)
+ 
++        for dirname in (self.programs_dir, "Player-Data"):
++            if not os.path.exists(dirname):
++                os.mkdir(dirname)
++
+         # create extra directories if needed
+         for dirname in ["Public-Input", "Bytecode", "Schedules"]:
+             if not os.path.exists(self.programs_dir + "/" + dirname):
+@@ -224,13 +222,29 @@ class Program(object):
+ 
+         if self.name is None:
+             self.name = args[0].split("/")[-1]
+-            if self.name.endswith(".mpc"):
+-                self.name = self.name[:-4]
++            exts = ".mpc", ".py"
++            for ext in exts:
++                if self.name.endswith(ext):
++                    self.name = self.name[:-len(ext)]
+ 
+             if os.path.exists(args[0]):
+                 self.infile = args[0]
+             else:
+-                self.infile = self.programs_dir + "/Source/" + self.name + ".mpc"
++                infiles = []
++                for x in (self.programs_dir, sys.path[0] + "/Programs"):
++                    for ext in exts:
++                        filename = args[0]
++                        if not filename.endswith(ext):
++                            filename += ext
++                        infiles += [x + "/Source/" + filename]
++                for f in infiles:
++                    if os.path.exists(f):
++                        self.infile = f
++                        break
++                else:
++                    raise CompilerError(
++                        "found none of the potential input files: " +
++                        ", ".join("'%s'" % x for x in [args[0]] + infiles))
+         """
+         self.name is input file name (minus extension) + any optional arguments.
+         Used to generate output filenames

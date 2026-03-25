@@ -1,0 +1,24 @@
+FROM babelfuzz-base
+
+######################################################
+# BUILD ARGS
+######################################################
+
+ARG SILPH_VERSION="ec9ef1241531ff292216c0ecf2eda0dc1e56f977"
+
+ARG BUILD_P=3
+
+######################################################
+# END BUILD ARGS
+######################################################
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ=Etc/UTC
+
+# change swarm config so BabelFuzz tests Silph per default
+RUN git apply docker/patches/swarm_config_silph.patch
+
+# see Dockerfile of the Silph snapshot https://github.com/edwjchen/Silph
+RUN DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt install -y cargo coinor-cbc coinor-libcbc-dev cvc4 g++ libgmp-dev libboost-all-dev libssl-dev make time rustc zsh
+
+RUN python3 ${BUILD_BABELROOT}/scripts/install_silph.py --dir ${BUILD_COMPILERS_DIR} --hash $SILPH_VERSION --name "circ" -p $BUILD_P

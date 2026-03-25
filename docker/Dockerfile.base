@@ -1,0 +1,41 @@
+FROM ubuntu:22.04
+
+######################################################
+# BUILD ARGS
+######################################################
+
+# number of parallel jobs used during installation of compilers
+ARG BUILD_P=3
+
+# babelfuzz directory
+ARG BUILD_BABELROOT="/home/babelfuzz"
+ENV BUILD_BABELROOT=$BUILD_BABELROOT
+
+# directory in which the MPC compilers will be installed
+ARG BUILD_COMPILERS_DIR="/home/compilers"
+ENV BUILD_COMPILERS_DIR=$BUILD_COMPILERS_DIR
+
+# avoid prompts when e.g. installing python
+ARG DEBIAN_FRONTEND=noninteractive
+
+######################################################
+# END BUILD ARGS
+######################################################
+
+WORKDIR /home
+
+# standard dependencies
+RUN apt update
+RUN apt install clang cmake git gcc cpp vim wget software-properties-common -y
+
+# install python 3.11
+RUN add-apt-repository 'ppa:deadsnakes/ppa'
+RUN apt update
+RUN apt install python3.11 python3.11-venv python3.11-distutils -y
+# make `python3` point to 3.11
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1
+RUN python3 -m ensurepip --upgrade
+RUN python3 -m pip install psutil
+
+COPY . $BUILD_BABELROOT
+WORKDIR $BUILD_BABELROOT

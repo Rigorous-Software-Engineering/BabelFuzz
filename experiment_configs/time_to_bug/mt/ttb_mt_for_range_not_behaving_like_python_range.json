@@ -1,0 +1,15 @@
+{
+    "experiment_type": "time-to-bug",
+    "experiment_id": "ttb_mt_for_range_not_behaving_like_python_range",
+    "compiler_profile": "mpspdz",
+    "commit_pre_fix": "29471e984d23c10371b16e5c0e5b1a97d7a5865a",
+    "commit_post_fix": "6449d0058d8b620ca68e032d3cdc479f24a963c8",
+    "experiment_duration": 604800,
+    "experiment_repeats": 10,
+    "collect_stats": true,
+    "config_overrides": {
+        "TESTING_MODE": "mt",
+        "SUPPORTED_DSL": {"type": "choose", "values": ["mpspdz-field", "mpspdz-field-fixed", "mpspdz-ring", "mpspdz-binary", "mpspdz-emulate"]},
+        "KEEP_LOGS": true
+    }
+}

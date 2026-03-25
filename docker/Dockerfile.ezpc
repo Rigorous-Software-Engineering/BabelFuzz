@@ -1,0 +1,19 @@
+FROM babelfuzz-base
+
+######################################################
+# BUILD ARGS
+######################################################
+
+ARG EZPC_VERSION="f24bf3e022dde3493cf0ffe3ebd92dd73936b734"
+
+ARG BUILD_P=3
+
+######################################################
+# END BUILD ARGS
+######################################################
+
+# change swarm config so BabelFuzz tests EzPC per default
+RUN git apply docker/patches/swarm_config_ezpc.patch
+
+RUN apt install unzip sudo -y
+RUN python3 ${BUILD_BABELROOT}/scripts/install_ezpc.py --dir ${BUILD_COMPILERS_DIR} --hash $EZPC_VERSION --name "EzPC"

@@ -1,0 +1,35 @@
+FROM babelfuzz-base
+
+######################################################
+# BUILD ARGS
+######################################################
+
+# note: emp consists of multiple components
+ARG EMP_TOOL_VERSION="88f722f64e7ccb2546afe8b4d7a3f043ed2f6b42"
+ARG EMP_OT_VERSION="0342af547fa80477e866c56b5e2632315ae51721"
+ARG EMP_SH2PC_VERSION="61589f52111a26015b2bb8ab359dc457f8a246eb"
+
+# experiments: specify the directory (starting from the root of BabelFuzz)
+#   for which the necessary compilers should be installed
+# if you do not want to install these additional compilers,
+#   leave the variable empty (`ARG EXPERIMENT_CONFIGS=`)
+ARG EXPERIMENT_CONFIGS="experiment_configs/emp_time_to_bug"
+
+ARG BUILD_P=3
+
+######################################################
+# END BUILD ARGS
+######################################################
+
+# change swarm config so BabelFuzz tests EMP per default
+RUN git apply docker/patches/swarm_config_emp.patch
+
+RUN apt update
+RUN apt install build-essential libssl-dev -y
+RUN python3 ${BUILD_BABELROOT}/scripts/install_emp.py --dir ${BUILD_COMPILERS_DIR} --tool ${EMP_TOOL_VERSION} --ot ${EMP_OT_VERSION} --sh2pc ${EMP_SH2PC_VERSION} --p ${BUILD_P} --name emp ;
+
+# checkout compilers for experiments if EXPERIMENT_CONFIGS is set
+RUN if [ -z "$EXPERIMENT_CONFIGS" ] ;\
+		then : ;\
+		else python3 ${BUILD_BABELROOT}/scripts/install_emp.py --dir ${BUILD_COMPILERS_DIR} --experiment_configs ${BUILD_BABELROOT}/${EXPERIMENT_CONFIGS} --p $BUILD_P ;\
+	fi

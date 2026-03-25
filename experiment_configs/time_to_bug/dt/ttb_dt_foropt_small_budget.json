@@ -1,0 +1,15 @@
+{
+    "experiment_type": "time-to-bug",
+    "experiment_id": "ttb_dt_foropt_small_budget",
+    "compiler_profile": "mpspdz",
+    "commit_pre_fix": "1986dce374727a6bb334001b18e0f1d598bea51a",
+    "commit_post_fix": "7e576fab0d5274961ca64d0c4dd8c6082b572565",
+    "experiment_duration": 604800,
+    "experiment_repeats": 10,
+    "collect_stats": true,
+    "config_overrides": {
+        "TESTING_MODE": "dt",
+        "SUPPORTED_DSL": {"type": "choose", "values": ["mpspdz-field", "mpspdz-field-fixed", "mpspdz-ring", "mpspdz-binary", "mpspdz-emulate"]},
+        "KEEP_LOGS": true
+    }
+}

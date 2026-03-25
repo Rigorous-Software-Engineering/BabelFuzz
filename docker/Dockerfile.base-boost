@@ -1,0 +1,15 @@
+FROM babelfuzz-base
+
+ARG BUILD_P=3
+
+RUN apt install automake build-essential libgmp-dev libntl-dev libsodium-dev libssl-dev libtool -y
+RUN apt install xz-utils liblzma-dev libzstd-dev libz-dev libbz2-dev yasm texinfo -y
+
+# boost: 1.83 not yet available via apt. install manually
+RUN tar -xjf boost_1_83_0.tar.bz2
+WORKDIR boost_1_83_0
+RUN ./bootstrap.sh
+RUN ./b2  -j$BUILD_P --with-system --with-thread --with-filesystem --with-atomic --with-regex --with-iostreams install
+RUN ldconfig
+WORKDIR ${BUILD_BABELROOT}
+RUN rm -r boost_1_83_0

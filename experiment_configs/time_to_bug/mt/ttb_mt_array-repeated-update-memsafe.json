@@ -1,0 +1,15 @@
+{
+    "experiment_type": "time-to-bug",
+    "experiment_id": "ttb_mt_array-repeated-update-memsafe",
+    "compiler_profile": "mpspdz",
+    "commit_pre_fix": "e7fb8c14e358808d437a438f842f74762e808383",
+    "commit_post_fix": "fc66e484c315bf29c32515d606468abe11ca9d18",
+    "experiment_duration": 604800,
+    "experiment_repeats": 10,
+    "collect_stats": true,
+    "config_overrides": {
+        "TESTING_MODE": "mt",
+        "SUPPORTED_DSL": {"type": "choose", "values": ["mpspdz-field", "mpspdz-field-fixed", "mpspdz-ring", "mpspdz-binary", "mpspdz-emulate"]},
+        "KEEP_LOGS": true
+    }
+}

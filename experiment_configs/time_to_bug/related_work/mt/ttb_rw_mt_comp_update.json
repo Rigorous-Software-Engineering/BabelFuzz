@@ -1,0 +1,57 @@
+{
+    "experiment_type": "time-to-bug",
+    "experiment_id": "ttb_rw_mt_comp_update",
+    "compiler_profile": "mpspdz",
+    "commit_pre_fix": "1a73c741c0cb72744409bf2d44e365c66907463d",
+    "commit_post_fix": "d1fefe1d2358855bdb8a5b2fc5e50ce909cce79f",
+    "experiment_duration": 604800,
+    "experiment_repeats": 10,
+    "collect_stats": true,
+    "config_overrides": {
+        "TESTING_MODE": "mt",
+        "SUPPORTED_DSL": {"type": "choose", "values": ["mpspdz-field", "mpspdz-field-fixed", "mpspdz-ring", "mpspdz-binary", "mpspdz-emulate"]},
+        "COMPILER_OPTIONS": {
+            "mpspdz-field": {
+            "required": [],
+            "optional": [],
+            "forbidden": []
+            },
+            "mpspdz-field-fixed": {
+            "required": [],
+            "optional": [],
+            "forbidden": []
+            },
+            "mpspdz-binary": {
+            "required": [["-B 64"]],
+            "optional": [],
+            "forbidden": []
+            },
+            "mpspdz-emulate": {
+            "required": [["-R 64"]],
+            "optional": [],
+            "forbidden": []
+            },
+            "mpspdz-ring": {
+            "required": [["-R 64"]],
+            "optional": [],
+            "forbidden": []
+            },
+            "emp": {
+            "required": [],
+            "optional": [],
+            "forbidden": []
+            },
+            "silph": {
+            "required": [],
+            "optional": [],
+            "forbidden": []
+            },
+            "ezpc": {
+            "required": [],
+            "optional": [],
+            "forbidden": []
+            }
+        },
+        "KEEP_LOGS": true
+    }
+}

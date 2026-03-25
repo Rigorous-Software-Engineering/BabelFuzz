@@ -1,0 +1,58 @@
+diff --git a/src/target/graph/utils/part.rs b/src/target/graph/utils/part.rs
+index d95222b..bdf947e 100644
+--- a/src/target/graph/utils/part.rs
++++ b/src/target/graph/utils/part.rs
+@@ -89,7 +89,7 @@ impl Partitioner {
+     // Call hyper graph partitioning algorithm on input hyper graph
+     fn call_hyper_graph_partitioner(&self, graph_path: &String, num_parts: &usize) {
+         //TODO: fix path
+-        let output = Command::new("../kahypar/build/kahypar/application/KaHyPar")
++        let output = Command::new("/home/compilers/kahypar/build/kahypar/application/KaHyPar")
+             .arg("-h")
+             .arg(graph_path)
+             .arg("-k")
+@@ -98,7 +98,7 @@ impl Partitioner {
+             .arg(self.imbalance_f32.to_string())
+             .arg("--objective=cut")
+             .arg("--mode=direct")
+-            .arg("--preset=../kahypar/config/cut_kKaHyPar_sea20.ini")
++            .arg("--preset=/home/compilers/kahypar/config/cut_kKaHyPar_sea20.ini")
+             .arg("--write-partition=true")
+             .stdout(Stdio::piped())
+             .output()
+@@ -111,7 +111,7 @@ impl Partitioner {
+     // Call graph partitioning algorithm on input graph
+     fn call_graph_partitioner(&self, graph_path: &String, part_path: &String, num_parts: &usize) {
+         //TODO: fix path
+-        let output = Command::new("../KaHIP/deploy/kaffpa")
++        let output = Command::new("/home/compilers/KaHIP/deploy/kaffpa")
+             .arg(graph_path)
+             .arg("--k")
+             .arg(num_parts.to_string()) //TODO: make this a function on the number of terms
+@@ -138,7 +138,7 @@ impl Partitioner {
+     ) {
+         //TODO: fix path
+         let input_part_arg = format!("--part-file={}", input_path);
+-        let output = Command::new("../kahypar/build/kahypar/application/KaHyPar")
++        let output = Command::new("/home/compilers/kahypar/build/kahypar/application/KaHyPar")
+             .arg("-h")
+             .arg(graph_path)
+             .arg("-k")
+@@ -147,7 +147,7 @@ impl Partitioner {
+             .arg(self.imbalance_f32.to_string())
+             .arg("--objective=cut")
+             .arg("--mode=direct")
+-            .arg("--preset=../kahypar/config/cut_kKaHyPar_sea20.ini")
++            .arg("--preset=/home/compilers/kahypar/config/cut_kKaHyPar_sea20.ini")
+             .arg(input_part_arg)
+             .arg("--vcycles=3")
+             .arg("--write-partition=true")
+@@ -162,7 +162,7 @@ impl Partitioner {
+     // Check if input graph is formatted correctly
+     fn check_graph(&self, graph_path: &String) {
+         //TODO: fix path
+-        let output = Command::new("../KaHIP/deploy/graphchecker")
++        let output = Command::new("/home/compilers/KaHIP/deploy/graphchecker")
+             .arg(graph_path)
+             .stdout(Stdio::piped())
+             .output()

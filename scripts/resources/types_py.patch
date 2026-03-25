@@ -1,0 +1,13 @@
+diff --git a/Compiler/types.py b/Compiler/types.py
+index a8737173..d3a0161a 100644
+--- a/Compiler/types.py
++++ b/Compiler/types.py
+@@ -3399,7 +3399,7 @@ class _bitint(Tape._no_truth):
+     def __sub__(self, other):
+         if type(other) == sgf2n:
+             raise CompilerError('Unclear subtraction')
+-        from util import bit_not, bit_and, bit_xor
++        from .util import bit_not, bit_and, bit_xor
+         a, b = self.expand(other)
+         n = 1
+         for x in (a + b):

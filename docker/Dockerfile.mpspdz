@@ -1,0 +1,30 @@
+FROM babelfuzz-base-boost
+
+######################################################
+# BUILD ARGS
+######################################################
+
+ARG MPSPDZ_VERSION="11f3f7f2182835a8f5523e4419c7e8ea451fa1c9"
+
+# experiments: specify the directory (starting from the root of BabelFuzz)
+#   for which the necessary compilers should be installed
+# if you do not want to install these additional compilers,
+#   leave the variable empty (`ARG EXPERIMENT_CONFIGS=`)
+ARG EXPERIMENT_CONFIGS="experiment_configs/time_to_bug"
+
+ARG BUILD_P=3
+
+######################################################
+# END BUILD ARGS
+######################################################
+
+RUN python3 ${BUILD_BABELROOT}/scripts/install_mpspdz.py --dir ${BUILD_COMPILERS_DIR} --hash $MPSPDZ_VERSION --name "MP-SPDZ" -p $BUILD_P
+
+# checkout compilers for experiments if EXPERIMENT_CONFIGS is set
+RUN if [ -z "$EXPERIMENT_CONFIGS" ] ;\
+        then : ;\
+        else python3 ${BUILD_BABELROOT}/scripts/install_mpspdz.py --dir ${BUILD_COMPILERS_DIR} --experiment_configs ${BUILD_BABELROOT}/${EXPERIMENT_CONFIGS} -p $BUILD_P ;\
+    fi
+
+# back to main dir
+WORKDIR ${BUILD_BABELROOT}

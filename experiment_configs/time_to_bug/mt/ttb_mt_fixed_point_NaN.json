@@ -1,0 +1,15 @@
+{
+    "experiment_type": "time-to-bug",
+    "experiment_id": "ttb_mt_fixed_point_NaN",
+    "compiler_profile": "mpspdz",
+    "commit_pre_fix": "921d54fe0d607e4b4b53c338e6fde9c96756dbae",
+    "commit_post_fix": "7fb703efe1d67394f0a754b3810d01c3cf60996d",
+    "experiment_duration": 604800,
+    "experiment_repeats": 10,
+    "collect_stats": true,
+    "config_overrides": {
+        "TESTING_MODE": "mt",
+        "SUPPORTED_DSL": {"type": "choose", "values": ["mpspdz-field", "mpspdz-field-fixed", "mpspdz-ring", "mpspdz-binary", "mpspdz-emulate"]},
+        "KEEP_LOGS": true
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "experiment_type": "time-to-bug",
+    "experiment_id": "ttb_mt_cfix-shallow-copy",
+    "compiler_profile": "mpspdz",
+    "commit_pre_fix": "26cd81ea1c5bb2bed9f3babca11ee05c7d6f4012",
+    "commit_post_fix": "7e0686350322d3dbd7216993af7583005d227921",
+    "experiment_duration": 604800,
+    "experiment_repeats": 10,
+    "collect_stats": true,
+    "config_overrides": {
+        "TESTING_MODE": "mt",
+        "SUPPORTED_DSL": {"type": "choose", "values": ["mpspdz-field", "mpspdz-field-fixed", "mpspdz-ring", "mpspdz-binary", "mpspdz-emulate"]},
+        "KEEP_LOGS": true
+    }
+}
